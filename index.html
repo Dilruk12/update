@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beat Empire | Premium Instrumentals for Global Artists</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <header class="dark-header">
+        <div class="container header-flex">
+            <h1 class="logo">BEAT <span class="accent-text">EMPIRE</span></h1>
+            
+            <button class="hamburger" id="menu-toggle" aria-label="Toggle navigation menu">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </button>
+        </div>
+        
+        <nav class="side-nav" id="side-nav">
+            <h4 class="menu-title">EXPLORE BEATS</h4>
+            
+            <a href="#beats" class="nav-link filter-link active" data-category="all" onclick="closeMenu()"><i class="fas fa-music"></i> ALL BEATS</a>
+            <a href="#beats" class="nav-link filter-link" data-category="trap" onclick="closeMenu()"><i class="fas fa-fire"></i> TRAP</a>
+            <a href="#beats" class="nav-link filter-link" data-category="rnb" onclick="closeMenu()"><i class="fas fa-microphone-alt"></i> R&B</a>
+            <a href="#beats" class="nav-link filter-link" data-category="lofi" onclick="closeMenu()"><i class="fas fa-cloud"></i> LOFI</a>
+            <a href="#beats" class="nav-link filter-link" data-category="pop" onclick="closeMenu()"><i class="fas fa-star"></i> POP</a>
+            
+            <hr class="menu-divider">
+            <a href="#licensing" class="nav-link" onclick="closeMenu()"><i class="fas fa-file-alt"></i> LICENSING</a>
+            <a href="#contact" class="nav-link" onclick="closeMenu()"><i class="fas fa-envelope"></i> CONTACT</a>
+            <a href="#" class="nav-link cart-link" onclick="closeMenu()"><i class="fas fa-shopping-cart"></i> CART (0)</a>
+        </nav>
+
+        <div class="overlay" id="overlay"></div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="container hero-content">
+                <div class="hero-text-box">
+                    <h1>The Future of Music <span class="accent-text">Production.</span></h1>
+                    <p class="tagline">Exclusive, industry-standard beats licensed by artists worldwide.</p>
+                </div>
+                
+                <div class="cta-card">
+                    <h2>START YOUR PROJECT</h2>
+                    <p>Access our curated selection of hits instantly.</p>
+                    <button id="view-beats-btn" class="cta-button primary-btn">
+                        BROWSE BEATS <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <p class="small-note">Royalty-Free | Mixed & Mastered</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="beats" class="container section-padding">
+            <h3 class="section-title">🎵 BEAT CATALOG 🎵</h3>
+            
+            <div class="beats-grid">
+                
+                <div class="beat-item" data-beat-title="Trap Anthem" data-category="trap">
+                    <div class="beat-cover" style="background-image: url('beat_cover_1.jpg');"></div> 
+                    <div class="beat-details">
+                        <h4>Trap Anthem</h4>
+                        <p class="genre">TRAP / 140 BPM</p>
+                        <audio id="audio-beat-a" src="your_beats/trap_anthem_sample.mp3" preload="none"></audio>
+                        <div class="beat-price-actions">
+                            <span class="price">$299 <span class="license-type">EXCLUSIVE</span></span>
+                            <button class="play-btn" data-beat-id="beat-a"><i class="fas fa-play"></i> <span>Play</span></button> 
+                        </div>
+                    </div>
+                </div>
+
+                <div class="beat-item" data-beat-title="Smooth R&B Vibe" data-category="rnb">
+                    <div class="beat-cover" style="background-image: url('beat_cover_2.jpg');"></div>
+                    <div class="beat-details">
+                        <h4>Smooth R&B Vibe</h4>
+                        <p class="genre">R&B / 92 BPM</p>
+                        <audio id="audio-beat-b" src="your_beats/rb_vibe_sample.mp3" preload="none"></audio>
+                        <div class="beat-price-actions">
+                            <span class="price">$49 <span class="license-type">LEASE</span></span>
+                            <button class="play-btn" data-beat-id="beat-b"><i class="fas fa-play"></i> <span>Play</span></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="beat-item" data-beat-title="Lofi Chill" data-category="lofi">
+                    <div class="beat-cover" style="background-image: url('beat_cover_3.jpg');"></div>
+                    <div class="beat-details">
+                        <h4>Lofi Chill</h4>
+                        <p class="genre">LOFI / 80 BPM</p>
+                        <audio id="audio-beat-c" src="your_beats/lofi_chill_sample.mp3" preload="none"></audio>
+                        <div class="beat-price-actions">
+                            <span class="price">$35 <span class="license-type">LEASE</span></span>
+                            <button class="play-btn" data-beat-id="beat-c"><i class="fas fa-play"></i> <span>Play</span></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="beat-item" data-beat-title="Pop Energy" data-category="pop">
+                    <div class="beat-cover" style="background-image: url('beat_cover_4.jpg');"></div>
+                    <div class="beat-details">
+                        <h4>Pop Energy</h4>
+                        <p class="genre">POP / 95 BPM</p>
+                        <audio id="audio-beat-d" src="your_beats/pop_sample.mp3" preload="none"></audio>
+                        <div class="beat-price-actions">
+                            <span class="price">$55 <span class="license-type">LEASE</span></span>
+                            <button class="play-btn" data-beat-id="beat-d"><i class="fas fa-play"></i> <span>Play</span></button>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        <section id="licensing" class="license-section">
+            <div class="container section-padding">
+                <h3 class="section-title white-text">License Your Tracks Seamlessly</h3>
+                
+                <div class="license-grid">
+                    <div class="license-card">
+                        <h4>STANDARD LEASE</h4>
+                        <p>Affordable option for limited commercial use. Get started today.</p>
+                        <a href="#" class="license-link">VIEW TERMS <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="license-card exclusive-card">
+                        <h4>EXCLUSIVE RIGHTS</h4>
+                        <p>Full ownership, unlimited usage, and complete buyout rights.</p>
+                        <a href="#" class="license-link">INQUIRE NOW <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <div class="container section-padding text-center">
+                <h3>NEED CUSTOM PRODUCTION?</h3>
+                <p>Chat with our team directly for custom beat requests or exclusive rights pricing.</p>
+                
+                <a href="https://wa.me/94707744562?text=Hello%2C%20I%20have%20an%20inquiry%20about%20your%20beats." 
+                   target="_blank" 
+                   class="cta-button whatsapp-btn">
+                   <i class="fab fa-whatsapp"></i> MESSAGE ON WHATSAPP (+94 70 774 4562)
+                </a>
+            </div>
+        </section>
+        
+    </main>
+
+    <div id="player-status" class="status-bar hidden-player">
+        <div class="container player-content">
+             <span class="player-text">CURRENT TRACK: <span id="current-track-title">None</span></span>
+             <button id="global-stop-btn" class="global-stop-btn"><i class="fas fa-stop"></i> STOP</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <p class="copyright">&copy; 2025 BEAT EMPIRE. ALL RIGHTS RESERVED.</p>
+            <div class="social-links">
+                <a href="#" class="social-link instagram-link"><i class="fab fa-instagram"></i> INSTAGRAM</a> | 
+                <a href="#" class="social-link youtube-link"><i class="fab fa-youtube"></i> YOUTUBE</a> | 
+                <a href="#" class="social-link terms-link">TERMS</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

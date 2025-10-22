@@ -1,0 +1,523 @@
+/* GLOBAL STYLES & TYPOGRAPHY */
+:root {
+    --primary-color: #00bcd4; /* Cyan/Aqua - Main Highlight (Play Buttons) */
+    --secondary-color: #121212; /* Dark Theme Black/Background */
+    --accent-color: #ff9800; /* Gold/Orange - Links & License */
+    --light-bg: #f5f5f5; /* Light Card Background */
+    --text-light: #e0e0e0;
+    --text-dark: #333;
+    --whatsapp-color: #25D366;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    --card-bg: white; 
+    --instagram-color: #E4405F; 
+    --youtube-color: #FF0000;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden; 
+    transition: overflow 0.3s;
+}
+
+.container {
+    width: 90%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 15px; 
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.accent-text {
+    color: var(--primary-color);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.8em;
+    margin-bottom: 50px;
+    color: var(--secondary-color);
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.white-text {
+    color: var(--text-light);
+}
+
+/* HEADER AND NAVIGATION */
+.dark-header {
+    background-color: var(--secondary-color);
+    padding: 18px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 2em;
+    font-weight: 800;
+    color: var(--text-light);
+    letter-spacing: 1px;
+}
+
+/* PC Main Nav is HIDDEN */
+.main-nav { 
+    display: none; 
+}
+
+/* --- HAMBURGER MENU STYLES (ALWAYS VISIBLE) --- */
+.hamburger {
+    display: flex; 
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1010;
+}
+
+.bar {
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary-color);
+    transition: all 0.3s linear;
+    transform-origin: 1px;
+}
+
+.hamburger.open .bar:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.open .bar:nth-child(2) { opacity: 0; }
+.hamburger.open .bar:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* SIDE NAVIGATION STYLES */
+.side-nav {
+    height: 100%; 
+    width: 0; 
+    position: fixed; 
+    z-index: 1005; 
+    top: 0;
+    right: 0;
+    background-color: var(--secondary-color); 
+    overflow-x: hidden;
+    padding-top: 80px;
+    transition: 0.5s; 
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; 
+}
+
+.side-nav.open {
+    width: 280px; 
+}
+
+.menu-title {
+    color: var(--primary-color);
+    font-size: 1.2em;
+    padding: 10px 0 5px;
+    border-bottom: 2px solid var(--primary-color);
+    margin-bottom: 15px;
+    width: 80%;
+    text-align: center;
+}
+
+.side-nav .nav-link {
+    padding: 15px 10px;
+    text-decoration: none;
+    font-size: 1.1em;
+    color: var(--text-light);
+    display: block;
+    transition: 0.3s;
+    text-transform: uppercase;
+    font-weight: 600;
+    width: 80%;
+    text-align: center;
+}
+
+.side-nav .nav-link i {
+    margin-right: 10px;
+    width: 15px;
+    text-align: center;
+}
+
+.side-nav .nav-link:hover, 
+.side-nav .filter-link.active {
+    color: var(--accent-color); 
+    background-color: #1a1a1a;
+    border-radius: 5px;
+}
+
+.overlay {
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1004;
+    display: none; 
+}
+/* --- END HAMBURGER MENU STYLES --- */
+
+
+/* BUTTON STYLES (CTA) */
+.cta-button {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 5px; 
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 700;
+    text-decoration: none; 
+    display: inline-block;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    box-shadow: 0 6px 20px rgba(0, 188, 212, 0.4);
+}
+
+.primary-btn:hover {
+    background-color: #00c1e8;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 188, 212, 0.6);
+}
+
+/* HERO SECTION */
+#hero {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #333 100%);
+    color: var(--text-light);
+    padding: 120px 0;
+}
+
+/* BEATS GRID LAYOUT */
+.beats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.beat-item {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.beat-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.beat-cover {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.beat-details {
+    padding: 20px;
+}
+
+.beat-details h4 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    font-size: 1.4em;
+    font-weight: 700;
+}
+
+.genre {
+    font-size: 0.9em;
+    color: #888;
+    margin-bottom: 15px;
+}
+
+.beat-price-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px; 
+}
+
+.price {
+    font-size: 1.2em;
+    font-weight: 800;
+    color: var(--secondary-color);
+}
+
+.license-type {
+    font-size: 0.7em;
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-left: 5px;
+}
+
+/* --- PLAY BUTTON STYLES (PC Look) --- */
+.play-btn {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 8px 18px;
+    border-radius: 4px; 
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: background-color 0.3s, color 0.3s;
+    background: none;
+    cursor: pointer;
+    display: flex; 
+    align-items: center;
+    gap: 8px;
+}
+
+.play-btn i {
+    font-size: 0.8em; 
+}
+
+/* PLAY BUTTON HOVER/ACTIVE (CYAN) */
+.play-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-color); 
+}
+/* --- END PLAY BUTTON STYLES --- */
+
+
+/* LICENSING SECTION */
+.license-section {
+    background-color: var(--secondary-color);
+}
+
+.license-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.license-card {
+    background-color: #1a1a1a;
+    color: var(--text-light);
+    padding: 30px;
+    border-radius: 10px;
+    border-left: 5px solid var(--accent-color);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.license-card h4 {
+    color: var(--primary-color);
+    font-size: 1.5em;
+    margin-top: 0;
+}
+
+.exclusive-card {
+    border-left-color: var(--primary-color); 
+}
+
+.license-link {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+    display: inline-flex; 
+    align-items: center;
+    gap: 5px;
+}
+
+.license-link:hover {
+    color: var(--accent-color); 
+}
+
+
+/* CONTACT SECTION: WhatsApp */
+.contact-section {
+    padding: 80px 0;
+    background-color: var(--light-bg);
+}
+
+.whatsapp-btn {
+    background-color: var(--whatsapp-color); 
+    color: white;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    display: inline-flex; 
+    align-items: center;
+    gap: 10px;
+}
+
+.whatsapp-btn:hover {
+    background-color: #1eaf53;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+}
+
+/* --- FIXED BOTTOM PLAYER BAR STYLES --- */
+.status-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    color: var(--text-light);
+    padding: 10px 0;
+    z-index: 1000;
+    transition: transform 0.3s ease-out;
+}
+
+.status-bar.hidden-player {
+    transform: translateY(100%);
+}
+
+.player-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.global-stop-btn {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 5px 15px;
+    border-radius: 4px;
+    background: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.global-stop-btn:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--secondary-color);
+}
+/* --- END FIXED BOTTOM PLAYER BAR STYLES --- */
+
+/* FOOTER STYLES */
+footer {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+    padding: 40px 0;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.copyright {
+    margin: 10px 0;
+}
+
+.social-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 600;
+    margin: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.social-links a i {
+    margin-right: 0; 
+}
+
+/* Social Link Hover Colors */
+.social-links .instagram-link:hover {
+    color: var(--instagram-color);
+}
+
+.social-links .youtube-link:hover {
+    color: var(--youtube-color);
+}
+.social-links .terms-link:hover {
+     color: var(--text-light);
+}
+
+
+/* ================================================= */
+/* MEDIA QUERIES (Responsive Design)       */
+/* ================================================= */
+
+/* Tablet/Mobile Layout Adjustments */
+@media (max-width: 992px) {
+    
+    .license-grid {
+        grid-template-columns: 1fr; /* Single column for licenses on tablets/mobiles */
+    }
+}
+
+/* Mobile Phone (Smaller Player Buttons and single column grid) */
+@media (max-width: 768px) {
+    
+    .beats-grid {
+        grid-template-columns: 1fr; /* Single column beat grid on phones */
+        gap: 25px;
+    }
+    
+    /* ********************************************************** */
+    /* *** Mobile Play Button Adjustments (as requested) *** */
+    /* ********************************************************** */
+    .play-btn {
+        /* Reduce size */
+        width: 38px; 
+        height: 38px;
+        padding: 0;
+        border-radius: 50%; /* Make it circular */
+        font-size: 1em; 
+        line-height: 38px; 
+        text-align: center;
+        
+        /* Retain Flex properties */
+        justify-content: center;
+        align-items: center;
+        gap: 0; 
+        
+        /* Remove PC styles */
+        text-transform: none; 
+        font-weight: 400; 
+        border-width: 1px; /* Slightly thinner border */
+    }
+    
+    .play-btn i {
+        /* Adjust Icon size */
+        font-size: 0.8em; 
+        margin-right: 0;
+    }
+    
+    .play-btn span {
+        display: none; /* Hide 'Play/Stop' text on mobile screens */
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
